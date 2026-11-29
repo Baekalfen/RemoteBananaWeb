@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Banana — Privacy Policy</title>
+<meta name="description" content="Remote Banana collects no data. Credentials stay in your iPad's Keychain; connections go directly to your own machines.">
+<meta name="theme-color" content="#1b1b1d">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<style>
+:root { --bg:#1b1b1d; --panel:#232326; --text:#f2f2f4; --muted:#9d9da3; --accent:#f7ae00; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+h1 { font-size: 32px; margin-bottom: 6px; }
+h2 { font-size: 20px; margin: 28px 0 8px; }
+p, li { color: var(--muted); font-size: 16px; }
+strong { color: var(--text); }
+a { color: var(--accent); }
+.updated { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+footer { margin-top: 48px; font-size: 14px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Privacy Policy</h1>
+  <p class="updated">Last updated: 29 November 2026</p>
+
+  <p><strong>Remote Banana does not collect, store, or transmit any personal data.</strong>
+  This policy describes what the app does with data on your device.</p>
+
+  <h2>Credentials</h2>
+  <p>Usernames and passwords you save for your remote machines are stored in the <strong>iOS Keychain on your iPad only</strong>, protected by Face ID / device passcode. They are never sent anywhere except directly to the remote machine you are connecting to, and they never leave your device when configs sync via iCloud (only hostnames, ports and usernames sync; secrets stay local).</p>
+
+  <h2>Network connections</h2>
+  <p>The app makes <strong>direct connections only to the machines you configure</strong> — typically your own Mac (TCP 5900, UDP 5900&ndash;5902 for High Performance Screen Sharing), a VNC server (TCP 5900 or your chosen port), or a Windows machine over RDP (TCP 3389). The HP media path is encrypted end to end (SRTP). The app contains <strong>no analytics, no telemetry, no advertising, and no third-party SDKs</strong>, and it does not contact any server operated by the developer.</p>
+
+  <h2>Diagnostics</h2>
+  <p>The in-app "Send diagnostic report" action opens your mail client with a locally generated log; nothing is sent unless you send the email yourself, to an address you choose.</p>
+
+  <h2>Children</h2>
+  <p>The app does not knowingly collect data from anyone, including children.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, the updated version will be published at this URL and the date above will change.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about privacy: <a href="mailto:nitric.mending_6b@icloud.com">nitric.mending_6b@icloud.com</a></p>
+
+  <footer><a href="index.html">remotebanana.dk</a> &middot; &copy; Mads Ynddal</footer>
+</div>
+</body>
+</html>

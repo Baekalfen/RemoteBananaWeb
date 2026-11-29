@@ -1,3 +1,3 @@
-# BananaRemoteWeb
+# RemoteBananaWeb
 
-This is the GitHub repository for the landing page. See the website: https://baekalfen.github.io/BananaRemoteWeb/
+Landing page for Remote Banana. Live at **https://remotebanana.dk**
