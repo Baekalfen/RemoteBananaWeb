@@ -1,0 +1,42 @@
+{
+  "messages": [],
+  "releases": [
+    {
+      "version": "1.0.1",
+      "title": "Remote Banana 1.0.1",
+      "subtitle": "A maintenance update with connection, input and reliability fixes.",
+      "features": [
+        {
+          "icon": "network",
+          "title": "IPv6 connections",
+          "body": "Direct IPv6 addresses now connect correctly, and no longer causes a false connection failure."
+        },
+        {
+          "icon": "keyboard",
+          "title": "Keyboard layouts and text input",
+          "body": "Printable characters follow the client keyboard layout in High Performance Screen Sharing and RDP, for example German and Danish input."
+        },
+        {
+          "icon": "keyboard.fill",
+          "title": "Hardware keyboard reliability",
+          "body": "Repeat keys temporarily disabled to avoid duplicate or stranded key presses."
+        },
+        {
+          "icon": "arrow.triangle.2.circlepath",
+          "title": "More reliable connections and sync",
+          "body": "Timed-out High Performance attempts don't block new connections."
+        },
+        {
+          "icon": "doc.on.clipboard",
+          "title": "Clipboard reliability",
+          "body": "Clipboard reads no longer block the UI, and permission requests no longer produce false denial messages."
+        },
+        {
+          "icon": "person.2",
+          "title": "Clearer connection labels",
+          "body": "When saved connections use the same protocol and port, usernames now distinguish them in the main menu."
+        }
+      ]
+    }
+  ]
+}
