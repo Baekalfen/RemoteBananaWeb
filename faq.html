@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remote Banana — FAQ</title>
+<meta name="description" content="Full FAQ for Remote Banana: what it does, protocols, pricing, requirements, privacy — plus step-by-step setup and the network ports each feature needs.">
+<meta name="theme-color" content="#1b1b1d">
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="canonical" href="https://remotebanana.dk/faq.html">
+<link rel="stylesheet" href="common.css">
+</head>
+<body class="page-faq">
+<div class="wrap">
+  <h1>FAQ</h1>
+
+  <p>The full FAQ, in two parts: <strong>before you buy</strong> (what it does, platforms, pricing, privacy) and <strong>after you buy</strong> (step-by-step setup and technical help, ordered by priority). Questions marked <span class="chip">Full version</span> need the one-time unlock. Where relevant, answers include the network ports and protocols you need to forward or allow.</p>
+
+  <h2>Before you buy</h2>
+
+  <details class="faq">
+    <summary>Which protocols does it support?</summary>
+    <p>Four, all in one app:</p>
+    <ul>
+      <li><strong>HP</strong> — Apple's High Performance Screen Sharing on Apple Silicon Macs: hardware-encoded H.264/HEVC video and AAC audio as SRTP-encrypted media, decoded on the iPad's GPU.</li>
+      <li><strong>RDP</strong> — Windows Remote Desktop, with full touch input.</li>
+      <li><strong>SSH</strong> — a real terminal with tmux tabs that keep running on the host, SFTP file transfer, local port forwarding, jump hosts and SSH tunneling.</li>
+      <li><strong>VNC</strong> — any standard VNC server (TigerVNC, x11vnc, RealVNC…).</li>
+    </ul>
+    <p class="net"><strong>Network:</strong>
+      HP — TCP 5900 + UDP 5900-5902;
+      VNC — TCP 5900;
+      RDP — TCP 3389;
+      SSH — TCP 22;
+    </p>
+  </details>
+
+  <details class="faq">
+    <summary>What exactly is free, and what does the Full version cost?</summary>
+    <p>Every protocol works in the free app — video, audio and input — with <strong>one saved host at a time</strong> (edit the saved config to switch hosts). The Full version is a single <strong>one-time purchase, US$6.99 / €7.99, not a subscription</strong>, and unlocks: multiple remotes, Picture-in-Picture, Live Activity, Home Screen widgets, file transfer, automatic clipboard sync (text and images), iCloud sync, Wake-on-LAN (PCs) and FileVault unlock.</p>
+  </details>
+
+  <details class="faq">
+    <summary>What do I need on the Mac for High Performance mode?</summary>
+    <p>High Performance mode exists only on <strong>Apple Silicon Macs</strong> — Intel Macs don't have it. On the Mac you need:</p>
+    <ul>
+      <li>macOS 14 or later</li>
+      <li>Screen Sharing enabled: System Settings → General → Sharing → Screen Sharing</li>
+      <li>Remote Management <strong>off</strong> — it takes over screen sharing and conflicts with the Screen Sharing toggle</li>
+      <li>Network reachability: <strong>TCP 5900</strong> and <strong>UDP 5900&ndash;5902</strong> from the iPad (your firewall must allow both)</li>
+    </ul>
+    <p>For VNC or RDP you just need the server address and port (5900 / 3389 by default).</p>
+  </details>
+
+  <details class="faq">
+    <summary>How good are the latency and picture quality?</summary>
+    <p>Measured on a LAN with RTCP sender reports (not stopwatch estimates): latency was under one 60 fps frame. Picture is hardware-decoded at 60 fps in sync with Mac audio, at full Retina sharpness. You can use the iPad's native resolution or upscale 2&times; for more desktop space.</p>
+  </details>
+
+  <details class="faq">
+    <summary>Does it work over the internet?</summary>
+    <p>Yes, directly — there is no cloud relay. Put both devices on the same VPN (Tailscale or plain WireGuard work great) and enter the VPN address as the host, or let Remote Banana tunnel the session over SSH itself. <strong>This works while traveling too</strong>: connect through your home VPN or an SSH tunnel from anywhere. Note that High Performance motion is smoother over a VPN than over an SSH tunnel.</p>
+    <p class="net"><strong>Network:</strong> VPN — Tailscale UDP 41641 / WireGuard UDP 51820 (defaults); SSH tunnel — TCP 22 to the SSH host, then TCP inside the tunnel.</p>
+  </details>
+
+  <h2>After you buy — setup &amp; technical help</h2>
+
+  <h3>Can't connect?</h3>
+
+  <details class="faq">
+    <summary>My Mac doesn't show up in auto-discovery</summary>
+    <p>Usually Screen Sharing is disabled on the Mac — Bonjour can't announce a machine that isn't sharing. Enable it (System Settings → General → Sharing → Screen Sharing, with Remote Management off) and make sure both devices are on the same network and that your firewall allows the ports below. If it still doesn't appear, add the address manually with <strong>+</strong>.</p>
+    <p class="net"><strong>Network:</strong> Bonjour/mDNS UDP 5353 (local network only) + port scan TCP 22, 5900, 3389.</p>
+  </details>
+
+  <details class="faq">
+    <summary>High Performance sign-in is declined. What do I check?</summary>
+    <p>Three things cause almost all of these:</p>
+    <ol>
+      <li><strong>Check your username and password</strong> I know it's simple, but double-check them anyway.</li>
+      <li><strong>Screen Sharing must be enabled:</strong> System Settings → General → Sharing → Screen Sharing.</li>
+      <li><strong>Remote Management must be off:</strong> it takes over screen sharing and conflicts with the Screen Sharing toggle, so sign-in is declined even when Screen Sharing looks enabled.</li>
+      <li><strong>Requirements:</strong> Apple Silicon Mac on macOS 14 or later, with the ports below reachable from the iPad.</li>
+    </ol>
+    <p>If it still fails, try adding the same Mac as a <strong>SSH</strong> connection — that isolates whether the problem is network reachability or the HP protocol itself.</p>
+    <p class="net"><strong>Network:</strong> HP — TCP 5900 + UDP 5900&ndash;5902; the VNC test uses TCP 5900.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I set up High Performance Screen Sharing?</summary>
+    <ol>
+      <li>On the Mac: System Settings → General → Sharing → turn on <strong>Screen Sharing</strong>.</li>
+      <li>Make sure <strong>Remote Management is off</strong> — it conflicts with Screen Sharing.</li>
+      <li>On the iPad: the Mac appears through auto-discovery; tap it, or add its address manually with +.</li>
+      <li>Connect. Video and audio stream as hardware-encoded media — make sure your firewall allows the ports below.</li>
+    </ol>
+    <p class="net"><strong>Network:</strong> TCP 5900 + UDP 5900&ndash;5902.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I set up SSH to my Mac?</summary>
+    <p>SSH on the Mac is called <strong>Remote Login</strong>. Setup, in order:</p>
+    <ol>
+      <li>On the Mac: System Settings → General → Sharing → turn on <strong>Remote Login</strong>.</li>
+      <li>In Remote Banana: add the Mac as an <strong>SSH</strong> connection — tap + and choose SSH, or pick the Mac from auto-discovery.</li>
+      <li>Enter your Mac login <strong>username</strong> and either the <strong>password</strong> or a <strong>key</strong> (manage keys in Keys &amp; Passwords on the main menu).</li>
+      <li>Connect. The terminal opens with tmux tabs that keep running on the Mac — disconnect and pick up where you left off.</li>
+    </ol>
+    <p class="net"><strong>Network:</strong> TCP 22.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I set up RDP to a Windows PC?</summary>
+    <ol>
+      <li>On the Windows PC — <strong>Pro or Enterprise edition</strong> (Home can't host RDP): Settings → System → <strong>Remote Desktop</strong> → turn it on.</li>
+      <li>Note the PC's name or IP address, and make sure your user account has a password.</li>
+      <li>In Remote Banana: add the PC as an <strong>RDP</strong> connection with that address and your credentials.</li>
+    </ol>
+    <p>Official guide: <a href="https://learn.microsoft.com/en-us/windows-server/remote/remote-desktop-services/remotepc/remote-desktop-allow-access">Microsoft — Enable Remote Desktop on your PC</a>.</p>
+    <p class="net"><strong>Network:</strong> TCP 3389.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I set up SSH to a Linux machine?</summary>
+    <ol>
+      <li>On the Linux machine, install and enable the OpenSSH server with your package manager:
+        <ul>
+          <li>Ubuntu/Debian: <code>sudo apt install openssh-server</code> then <code>sudo systemctl enable --now ssh</code></li>
+          <li>Fedora/RHEL: <code>sudo dnf install openssh-server</code> then <code>sudo systemctl enable --now sshd</code></li>
+        </ul>
+      </li>
+      <li>In Remote Banana: add the machine as an <strong>SSH</strong> connection with your Linux username and password or key.</li>
+    </ol>
+    <p>Official guide: <a href="https://ubuntu.com/server/docs/how-to/security/openssh-server/">Ubuntu Server documentation — OpenSSH server</a>.</p>
+    <p class="net"><strong>Network:</strong> TCP 22.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I add a connection?</summary>
+    <p>Tap <strong>+</strong> on the main menu. Macs are auto-discovered through Bonjour, and VNC, RDP and SSH hosts are found by a LAN port scan — tap one and you're on the desktop. You can also enter an address manually: choose the protocol (HP, VNC, RDP or SSH), the port and any credentials. To switch hosts later, edit the saved config — the free tier allows one saved host at a time.</p>
+    <p class="net"><strong>Network:</strong> discovery uses Bonjour/mDNS UDP 5353 plus a LAN port scan (TCP 22, 5900, 3389); manual connections use the protocol's port.</p>
+  </details>
+
+  <h3>Making things work better</h3>
+
+  <details class="faq">
+    <summary>How do I set up FileVault unlock? <span class="chip">Full version</span></summary>
+    <p>FileVault unlock works <strong>over SSH</strong>, so SSH must be set up on the Mac first — see the SSH setup above. In order:</p>
+    <ol>
+      <li>On the Mac: turn on <strong>Remote Login</strong> (System Settings → General → Sharing) — this is what enables SSH.</li>
+      <li>In Remote Banana: add the Mac as an <strong>SSH</strong> connection with your Mac login username and password or key.</li>
+      <li>When connecting to the locked Mac, use the <strong>FileVault unlock</strong> option in the connection sheet — the app unlocks it over SSH.</li>
+    </ol>
+    <p class="net"><strong>Network:</strong> SSH — TCP 22; a sleeping Mac wakes on the incoming connection when Wake for network access is on (local network).</p>
+  </details>
+
+  <details class="faq">
+    <summary>Wake-on-LAN and Macs: why your Mac needs a sleep proxy instead <span class="chip">Full version</span></summary>
+    <p><strong>PCs (Windows/Linux)</strong> answer Wake-on-LAN magic packets — enable WoL in the BIOS/UEFI and the network driver, and let Remote Banana fetch the MAC with the magic wand. The moon button then wakes the PC before you connect.</p>
+    <p><strong>Macs don't answer magic packets.</strong> The reliable way to wake a Mac over the network is a <strong>Bonjour sleep proxy</strong>: an always-on device on your network — an Apple TV, a HomePod, or another Mac — answers for the sleeping Mac and wakes it when you connect. Setup:</p>
+    <ol>
+      <li>On the Mac: enable <strong>Wake for network access</strong> in System Settings → Energy.</li>
+      <li>Make sure a <strong>sleep proxy</strong> is present on the network (Apple TV, HomePod, or another Mac that stays awake) — this is what makes Wi-Fi wake reliable.</li>
+      <li>In Remote Banana: just <strong>connect</strong> — the incoming Screen Sharing or SSH connection wakes the Mac through the proxy.</li>
+    </ol>
+    <p>Note: both work on your <strong>local network</strong> only — a magic packet doesn't cross the internet, and a sleeping Mac can't be reached from away (VPN, or someone at home, first).</p>
+    <p class="net"><strong>Network:</strong> local network only — magic packet for PCs (no IP port); Macs wake on the incoming connection via the sleep proxy.</p>
+  </details>
+
+  <details class="faq">
+    <summary>The connection stops when I switch apps. Can I keep it alive? <span class="chip">Full version</span></summary>
+    <p>Use <strong>Picture-in-Picture</strong>: start a session, then minimize the app — the session keeps running in a PiP window while you use other apps. To keep the connection running in the background, Apple requires the <strong>PiP window to be active</strong>, or <strong>sound from the app to be playing</strong> — apps cannot keep running in the background otherwise.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I add an SSH keys?</summary>
+    <p>In <strong>Keys &amp; Passwords</strong> on the main menu. Keys are stored in the iPad's Keychain — you can add one or paste an existing OpenSSH private key (PEM). Then select it in the SSH configuration.</p>
+  </details>
+
+  <details class="faq">
+    <summary>What does the "Insert Password" button do?</summary>
+    <p>It's for the Mac's <strong>login screen</strong>: it types your Mac login password and presses Return for you when the remote machine is locked. If the Mac is already unlocked, the button disappears on its own after about 10 seconds.</p>
+    <p class="net"><strong>Network:</strong> uses the active connection — HP TCP 5900 + UDP 5900&ndash;5902, or SSH TCP 22.</p>
+  </details>
+
+  <details class="faq">
+    <summary>The app keeps asking to read the clipboard <span class="chip">Full version</span></summary>
+    <p>When automatic <strong>bidirectional clipboard</strong> is enabled, the app needs access to the clipboard to detect changes and propagate them to the remote session. This is why it repeatedly asks for permission to read the clipboard. You can grant the app access without asking every time.</p>
+  </details>
+
+  <details class="faq">
+    <summary>How do I set up iCloud sync? <span class="chip">Full version</span></summary>
+    <p>Sign in with the <strong>same Apple Account on both iPads</strong> and enable iCloud sync. Your saved remotes then sync across your iPads — but only hostnames, ports and usernames sync; passwords and keys are synced through each device's Keychain.</p>
+  </details>
+
+  <footer>
+    <p>Still stuck? Email <a href="mailto:nitric.mending_6b@icloud.com">nitric.mending_6b@icloud.com</a> — the in-app "Send diagnostic report" action attaches a log you can include.</p>
+    <p><a href="index.html">remotebanana.dk</a> &middot; <a href="privacy.html">Privacy policy</a> &middot; &copy; Mads Ynddal</p>
+  </footer>
+</div>
+</body>
+</html>

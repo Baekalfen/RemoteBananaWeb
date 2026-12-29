@@ -1,6 +1,41 @@
 {
-  "messages": [],
+  "messages": [
+    {
+      "id": "thanks-for-the-reception",
+      "title": "Thank you all",
+      "body": "Remote Banana has been received far warmer than I ever dared hope. Thank you! Your feedback shapes what I build next, and this release is largely a response to the many suggestions and issues you reported. There's much more on the way, but I wanted to release the bugfixes now, rather than saving them for the next feature release.",
+      "date": "2026-12-30"
+    }
+  ],
   "releases": [
+    {
+      "version": "1.0.2",
+      "title": "Remote Banana 1.0.2",
+      "subtitle": "Bugfixes and stability improvements.",
+      "features": [
+        {
+          "icon": "exclamationmark.triangle",
+          "title": "iOS 18 launch crash fixed",
+          "body": "Fixes a startup crash on older iOS 18 systems caused by a missing Swift compatibility library."
+        },
+        {
+          "icon": "network",
+          "title": "More reliable connections",
+          "body": "Connections are kept alive as long as possible, and sessions are maintained across wake and background transitions."
+        },
+        {
+          "icon": "waveform",
+          "title": "Accurate Live Activities and widgets",
+          "body": "Attempting to clean up stale Live Activities and Home Screen widgets."
+        },
+        {
+          "icon": "wrench.and.screwdriver",
+          "title": "General improvements",
+          "body": "A long list of minor bug fixes, hanging UI thread, hidden prompts and memory leaks."
+        }
+      ],
+      "date": "2026-12-30"
+    },
     {
       "version": "1.0.1",
       "title": "Remote Banana 1.0.1",
@@ -36,7 +71,8 @@
           "title": "Clearer connection labels",
           "body": "When saved connections use the same protocol and port, usernames now distinguish them in the main menu."
         }
-      ]
+      ],
+      "date": "2026-12-22"
     }
   ]
 }
