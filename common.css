@@ -1,0 +1,142 @@
+:root {
+  --bg: #1b1b1d;
+  --panel: #232326;
+  --text: #f2f2f4;
+  --muted: #9d9da3;
+  --accent: #f7ae00;
+  --accent-ink: #1b1b1d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg); color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Document typography, shared by faq.html and privacy.html ---------- */
+.page-faq .wrap, .page-privacy .wrap { max-width: 720px; margin: 0 auto; padding: 64px 24px; }
+.page-faq h1, .page-privacy h1 { font-size: 32px; margin-bottom: 6px; }
+.page-faq h2, .page-privacy h2 { font-size: 22px; margin: 36px 0 12px; }
+.page-faq p, .page-faq li, .page-privacy p, .page-privacy li { color: var(--muted); font-size: 16px; }
+.page-faq strong, .page-privacy strong { color: var(--text); }
+.page-faq a, .page-privacy a { color: var(--accent); }
+.page-faq .updated, .page-privacy .updated { font-size: 14px; color: var(--muted); margin-bottom: 24px; }
+.page-faq footer, .page-privacy footer { margin-top: 48px; font-size: 14px; color: var(--muted); text-align: center; }
+
+/* ---------- faq.html only ---------- */
+.page-faq h3 { font-size: 18px; margin: 24px 0 8px; }
+.page-faq details.faq { background: var(--panel); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px; }
+.page-faq details.faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+.page-faq details.faq p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.page-faq details.faq ul, .page-faq details.faq ol { color: var(--muted); font-size: 15px; margin-top: 8px; padding-left: 22px; }
+.page-faq details.faq li { margin-bottom: 6px; }
+.page-faq details.faq code { color: var(--text); }
+.page-faq details.faq p.net { font-size: 13px; margin-top: 10px; }
+.page-faq details.faq p.net strong { color: var(--accent); }
+.page-faq .chip { display: inline-block; background: var(--accent); color: var(--bg); font-size: 11px; font-weight: 700; border-radius: 6px; padding: 1px 8px; margin-left: 8px; vertical-align: 2px; white-space: nowrap; }
+
+/* ---------- index.html (landing page) ---------- */
+.page-index .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+.page-index header { padding: 96px 0 64px; text-align: center; }
+.page-index header img { width: 120px; height: 120px; }
+.page-index h1 { font-size: 64px; letter-spacing: -0.5px; margin: 24px 0 12px; }
+.page-index h2 { font-size: 28px; margin-bottom: 20px; letter-spacing: -0.3px; }
+.page-index p, .page-index li { font-size: 16px; }
+.page-index strong { color: var(--text); }
+.page-index a { color: var(--accent); }
+.page-index .tagline { font-size: 28px; color: var(--muted); max-width: 640px; margin: 0 auto; }
+.page-index .tagline strong { color: var(--text); }
+.page-index .tagline .hl { color: var(--accent); font-weight: 700; }
+.page-index .claims { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 14px 0 18px; }
+.page-index .claims span { font-size: 14px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 999px; padding: 4px 14px; }
+.page-index .cta {
+  display: inline-block; margin-top: 36px; padding: 15px 34px;
+  background: var(--accent); color: var(--accent-ink);
+  font-size: 17px; font-weight: 600; text-decoration: none;
+  border-radius: 12px;
+}
+.page-index .cta:hover { filter: brightness(1.05); }
+.page-index .cta-row { text-align: center; margin: 28px 0 8px; }
+.page-index .note { margin-top: 14px; font-size: 14px; color: var(--muted); }
+.page-index section { padding: 40px 0; }
+.page-index .pitch { max-width: 680px; margin: 0 auto; }
+.page-index .pitch p { color: var(--muted); font-size: 18px; margin-bottom: 14px; }
+.page-index .pitch strong { color: var(--text); }
+.page-index .grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px; margin-top: 8px;
+}
+.page-index .card {
+  background: var(--panel); border-radius: 16px; padding: 22px;
+}
+.page-index .card h3 { font-size: 17px; margin-bottom: 6px; white-space: nowrap; }
+.page-index .card p { font-size: 15px; color: var(--muted); }
+.page-index .card .num { color: var(--accent); font-weight: 700; }
+.page-index table.plans { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 15px; }
+.page-index table.plans th, .page-index table.plans td { text-align: left; padding: 12px 14px; border-bottom: 1px solid #2e2e32; vertical-align: top; }
+.page-index table.plans th { color: var(--text); font-size: 15px; }
+.page-index table.plans td:first-child { color: var(--muted); }
+.page-index .badge { display: inline-block; white-space: nowrap; font-size: 12px; font-weight: 700; color: var(--accent-ink); background: var(--accent); border-radius: 6px; padding: 1px 7px; margin-left: 6px; vertical-align: 2px; }
+.page-index .nb { white-space: nowrap; } /* keep a card title glued to its badge */
+.page-index .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.page-index .shots img, .page-index .shots video, .page-index .shot {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 20px;
+  border: 1px solid #2e2e32; background: var(--panel);
+}
+.page-index .shot {
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 15px; text-align: center; padding: 20px;
+}
+/* Clickable media thumbnails (open in the lightbox modal) */
+.page-index button.shot.media {
+  padding: 0; cursor: zoom-in; overflow: hidden; position: relative;
+  font: inherit; color: var(--muted);
+}
+.page-index button.shot.media img, .page-index button.shot.media video { border-radius: 20px; display: block; width: 100%; height: 100%; }
+.page-index button.shot.media:hover { filter: brightness(1.08); }
+.page-index button.shot.media .playbadge {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: 44px; color: #fff; text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+}
+/* Lightbox modal */
+.page-index .lightbox { position: fixed; inset: 0; z-index: 50; }
+.page-index .lightbox[hidden] { display: none; }
+.page-index .lightbox-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.82); }
+.page-index .lightbox-body { position: absolute; inset: 4vmin; }
+.page-index #lightbox-content { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.page-index .lightbox-body img, .page-index .lightbox-body video {
+  width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain;
+  border-radius: 14px; background: #000;
+  box-shadow: 0 18px 60px rgba(0,0,0,0.6);
+}
+.page-index .lightbox-close {
+  position: absolute; top: 2vmin; right: 2vmin; z-index: 51;
+  width: 44px; height: 44px; border-radius: 50%; border: none; cursor: pointer;
+  background: rgba(255,255,255,0.14); color: #fff; font-size: 26px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0 0 4px 0; /* optically centers the &times; glyph */
+}
+.page-index .lightbox-close:hover { background: rgba(255,255,255,0.26); }
+.page-index .req {
+  border-left: 3px solid var(--accent);
+  background: var(--panel); border-radius: 0 14px 14px 0;
+  padding: 20px 24px; color: var(--muted); font-size: 15px;
+}
+.page-index .req code { color: var(--text); }
+.page-index details.faq {
+  background: var(--panel); border-radius: 14px; padding: 16px 20px; margin-bottom: 10px;
+}
+.page-index details.faq summary { cursor: pointer; font-weight: 600; font-size: 16px; }
+.page-index details.faq p { color: var(--muted); font-size: 15px; margin-top: 8px; }
+.page-index details.faq p a { color: var(--accent); }
+.page-index footer { padding: 48px 0 64px; color: var(--muted); font-size: 14px; text-align: center; }
+.page-index footer a { color: var(--accent); text-decoration: none; }
+.page-index footer a:hover { text-decoration: underline; }
+.page-index footer .links { margin-bottom: 12px; }
+.page-index footer .links a { margin: 0 10px; }
+@media (max-width: 600px) {
+  .page-index h1 { font-size: 34px; }
+  .page-index header { padding-top: 64px; }
+  .page-index .lightbox-body { inset: 0; }
+}
