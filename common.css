@@ -38,7 +38,7 @@ body {
 
 /* ---------- index.html (landing page) ---------- */
 .page-index .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; }
-.page-index header { padding: 96px 0 64px; text-align: center; }
+.page-index header { padding: 32px 0 64px; text-align: center; }
 .page-index header img { width: 120px; height: 120px; }
 .page-index h1 { font-size: 64px; letter-spacing: -0.5px; margin: 24px 0 12px; }
 .page-index h2 { font-size: 28px; margin-bottom: 20px; letter-spacing: -0.3px; }
